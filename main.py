@@ -1,6 +1,28 @@
 from collections import deque
 
 
+class InvalidInputError(Exception):
+    """Ошибка: введены некорректные координаты."""
+    pass
+
+
+def read_position(prompt):
+    """Считывает координаты клетки шахматной доски (x y)."""
+    while True:
+        try:
+            coords = input(prompt).split()
+            if len(coords) != 2:
+                raise InvalidInputError("Введите два числа через пробел.")
+            x, y = map(int, coords)
+            if not (1 <= x <= 8 and 1 <= y <= 8):
+                raise InvalidInputError("Координаты должны быть в диапазоне 1–8.")
+            return x, y
+        except ValueError:
+            print("Ошибка: ввод должен содержать два целых числа.")
+        except InvalidInputError as e:
+            print("Ошибка:", e)
+
+
 def knight_move(start_move, finish_move):
     """
     Возвращает минимальное количество ходов от позиции Start и Finish.
@@ -91,9 +113,13 @@ while True:
 
     match choice_element:
         case 1:
-            pass
+            start = read_position("Введите координаты начальной клетки (x y): ")
+            finish = read_position("Введите координаты конечной клетки (x y): ")
+            print(f"Минимальное количество ходов: {knight_move(start, finish)}")
         case 2:
-            pass
+            first = read_position("Введите координаты первого коня (x y): ")
+            second = read_position("Введите координаты второго коня (x y): ")
+            print(f"Два коня встретятся за {knights_collision(first, second)} ходов.")
         case 3:
             print("Завершение работы программы.")
             break
